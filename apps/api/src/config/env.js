@@ -5,6 +5,14 @@ import { z } from "zod";
 
 dotenv.config();
 
+const runtimeEnv = { ...process.env };
+// A relative UPLOAD_DIR (for example, "uploads") resolves under /var/task on
+// Vercel, which is read-only. Keep local paths unchanged but make Vercel use
+// its invocation-local writable temporary directory.
+if (runtimeEnv.VERCEL && (!runtimeEnv.UPLOAD_DIR || !path.isAbsolute(runtimeEnv.UPLOAD_DIR))) {
+  runtimeEnv.UPLOAD_DIR = path.join(os.tmpdir(), runtimeEnv.UPLOAD_DIR || "vertex-medical-uploads");
+}
+
 const EnvSchema = z.object({
   NODE_ENV: z.string().default("development"),
   PORT: z.coerce.number().default(4000),
@@ -31,4 +39,4 @@ const EnvSchema = z.object({
   PUBLIC_APP_URL: z.string().default("http://localhost:5173"),
 });
 
-export const env = EnvSchema.parse(process.env);
+export const env = EnvSchema.parse(runtimeEnv);
