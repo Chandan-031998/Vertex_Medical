@@ -17,6 +17,7 @@ import branchesRoutes from "../modules/branches/branches.routes.js";
 
 const router = Router();
 
+router.get("/", (req, res) => res.json({ ok: true, service: "Vertex Medical API" }));
 router.get("/health", (req, res) => res.json({ ok: true }));
 
 router.use("/api/auth", authRoutes);
