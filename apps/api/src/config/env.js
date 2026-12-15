@@ -1,4 +1,6 @@
 import dotenv from "dotenv";
+import os from "os";
+import path from "path";
 import { z } from "zod";
 
 dotenv.config();
@@ -21,7 +23,11 @@ const EnvSchema = z.object({
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().default(14),
 
   CORS_ORIGINS: z.string().default(""),
-  UPLOAD_DIR: z.string().default("uploads"),
+  // Vercel functions have a read-only deployment filesystem. /tmp is the
+  // only writable location available while an invocation is running.
+  UPLOAD_DIR: z.string().default(
+    process.env.VERCEL ? path.join(os.tmpdir(), "vertex-medical-uploads") : "uploads"
+  ),
   PUBLIC_APP_URL: z.string().default("http://localhost:5173"),
 });
 
