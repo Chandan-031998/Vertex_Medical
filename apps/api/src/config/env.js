@@ -37,6 +37,14 @@ const EnvSchema = z.object({
     process.env.VERCEL ? path.join(os.tmpdir(), "vertex-medical-uploads") : "uploads"
   ),
   PUBLIC_APP_URL: z.string().default("http://localhost:5173"),
+
+  SMTP_HOST: z.string().min(1).optional(),
+  SMTP_PORT: z.coerce.number().default(587),
+  SMTP_SECURE: z.string().default("false"),
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASS: z.string().min(1).optional(),
+  SMTP_FROM: z.string().email().optional(),
+  DEMO_INFO_RECIPIENT: z.string().email().optional(),
 });
 
 export const env = EnvSchema.parse(runtimeEnv);

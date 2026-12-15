@@ -4,6 +4,7 @@ import ProtectedRoute from "../auth/ProtectedRoute.jsx";
 import AppShell from "../components/layout/AppShell.jsx";
 
 import Login from "../pages/Login.jsx";
+import Onboarding from "../pages/Onboarding.jsx";
 import Dashboard from "../pages/Dashboard.jsx";
 import Medicines from "../pages/Medicines.jsx";
 import Batches from "../pages/Batches.jsx";
@@ -29,6 +30,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
 
       <Route
         path="/"

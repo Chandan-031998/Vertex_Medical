@@ -18,7 +18,7 @@ export default function Login() {
     setLoading(true);
     try {
       await auth.login(email, password);
-      nav("/", { replace: true });
+      nav("/onboarding", { replace: true });
     } catch (e2) {
       setErr(e2?.response?.data?.message || "Login failed");
     } finally {
