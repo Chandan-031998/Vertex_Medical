@@ -8,8 +8,7 @@
     "dev": "nodemon --watch src --ext js,json --exec node src/server.js",
     "start": "node src/server.js",
     "lint": "node -e \"console.log('lint not configured')\"",
-    "check:routes": "node scripts/route-contract-check.mjs",
-    "seed:demo:local": "node scripts/seed-demo-local.mjs"
+    "check:routes": "node scripts/route-contract-check.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

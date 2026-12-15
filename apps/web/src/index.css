@@ -9,7 +9,8 @@
 }
 
 body {
-  @apply bg-gradient-to-br from-indigo-50 via-white to-cyan-50 text-slate-800 antialiased;
+  @apply bg-slate-50 text-slate-800 antialiased;
+  background-image: radial-gradient(circle at 85% -10%, rgba(6, 182, 212, 0.12), transparent 30%), radial-gradient(circle at 10% 0%, rgba(79, 70, 229, 0.10), transparent 32%);
 }
 
 #root {
@@ -21,5 +22,5 @@ body {
 }
 
 .panel {
-  @apply bg-white/95 border border-slate-200/60 shadow-soft;
+  @apply bg-white/95 border border-slate-200/70 shadow-soft;
 }

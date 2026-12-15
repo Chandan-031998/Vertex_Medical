@@ -5,6 +5,7 @@ import { endpoints } from "../api/endpoints.js";
 const AuthContext = createContext(null);
 
 const STORAGE_KEY = "vx_medical_auth";
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
 
 function loadStored() {
   try {
@@ -80,6 +81,10 @@ export function AuthProvider({ children }) {
     let mounted = true;
     async function hydrateAuth() {
       if (!state.access_token) {
+        if (mounted) setReady(true);
+        return;
+      }
+      if (DEMO_MODE) {
         if (mounted) setReady(true);
         return;
       }

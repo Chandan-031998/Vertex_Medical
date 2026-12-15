@@ -185,7 +185,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
     setOpenGroups((prev) => {
       const next = { ...prev };
       visibleGroups.forEach((g) => {
-        if (next[g.title] === undefined) next[g.title] = g.title === activeGroupTitle;
+        if (next[g.title] === undefined) next[g.title] = true;
       });
       if (activeGroupTitle) next[activeGroupTitle] = true;
       return next;
